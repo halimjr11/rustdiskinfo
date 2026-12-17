@@ -30,9 +30,8 @@ jobs:
             throw "Tag must match Cargo.toml v$version"
           }
           New-Item -ItemType Directory dist
+          ./installer/build.ps1 -Version $version
           Copy-Item target/release/RustDiskInfo.exe dist/
-          $hash = (Get-FileHash dist/RustDiskInfo.exe -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$hash  RustDiskInfo.exe" | Set-Content dist/SHA256SUMS.txt -Encoding ascii
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: windows-x64
@@ -56,6 +55,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" RustDiskInfo.exe SHA256SUMS.txt \
+          gh release create "$GITHUB_REF_NAME" RustDiskInfo-Setup-x64.exe RustDiskInfo.exe SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --verify-tag --title "RustDiskInfo $GITHUB_REF_NAME" \
-            --notes "Portable Windows x64 build. Download RustDiskInfo.exe and verify it against SHA256SUMS.txt. No installer required." --generate-notes
+            --notes "Download RustDiskInfo-Setup-x64.exe for per-user installation or RustDiskInfo.exe for portable use. Both files are unsigned. Verify SHA256SUMS.txt before running." --generate-notes

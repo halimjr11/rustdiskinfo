@@ -1,6 +1,8 @@
 # RustDiskInfo
 
-[Download the latest Windows release](https://github.com/halimjr11/rustdiskinfo/releases/latest) and compare the output of `Get-FileHash .\RustDiskInfo.exe -Algorithm SHA256` with SHA256SUMS.txt. The portable executable is unsigned.
+[Download the latest Windows release](https://github.com/halimjr11/rustdiskinfo/releases/latest) and choose RustDiskInfo-Setup-x64.exe for per-user installation or RustDiskInfo.exe for portable use. Both are unsigned. Compare the output of `Get-FileHash .\RustDiskInfo-Setup-x64.exe -Algorithm SHA256` with SHA256SUMS.txt before running Setup.
+
+Setup installs under %LOCALAPPDATA%\Programs\RustDiskInfo and adds a Start menu shortcut. Remove via Settings > Apps > Installed apps. Close the application before upgrading. To package locally, install Inno Setup 6 and run `./installer/build.ps1 -Version 0.2.1` after the release build. CI verifies installation, installed binary hash and removal on a temporary Windows runner.
 
 Run RustDiskInfo.exe on 64-bit Windows. Press F5 to scan or use the left and right arrows to switch disks. Only the selected Storage, Battery or RAM page refreshes once per minute. CPU and GPU refresh on selection or F5. Use the arrow keys to switch between multiple devices.
 
